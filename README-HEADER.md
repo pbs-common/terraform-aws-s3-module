@@ -18,7 +18,7 @@ More information can be found on these install methods and more in [the document
 
 This module provisions an S3 bucket.
 
-The bucket will be `AES256` encrypted, without the option to adjust that.
+The bucket will be `AES256` encrypted by default. Use `sse_algorithm`, `kms_master_key_id` and `bucket_key_enabled` to use `aws:kms` or `aws:kms:dsse` instead.
 
 By default, the bucket will be versioned. This can be adjusted by using the `is_versioned` parameter.
 
