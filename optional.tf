@@ -26,6 +26,33 @@ variable "blocked_encryption_types" {
   }
 }
 
+variable "sse_algorithm" {
+  description = "(optional) Server-side encryption algorithm applied by default to new objects: AES256, aws:kms or aws:kms:dsse."
+  default     = "AES256"
+  type        = string
+  nullable    = false
+  validation {
+    condition     = contains(["AES256", "aws:kms", "aws:kms:dsse"], var.sse_algorithm)
+    error_message = "sse_algorithm must be one of \"AES256\", \"aws:kms\" or \"aws:kms:dsse\"."
+  }
+}
+
+variable "kms_master_key_id" {
+  description = "(optional) KMS key ARN, key ID or alias used when sse_algorithm is aws:kms or aws:kms:dsse. If null, S3 uses the AWS managed key alias/aws/s3. Must be null when sse_algorithm is AES256."
+  default     = null
+  type        = string
+  validation {
+    condition     = var.kms_master_key_id == null || var.sse_algorithm != "AES256"
+    error_message = "kms_master_key_id can only be set when sse_algorithm is \"aws:kms\" or \"aws:kms:dsse\"."
+  }
+}
+
+variable "bucket_key_enabled" {
+  description = "(optional) Whether to use an S3 Bucket Key for SSE-KMS, which reduces KMS request costs. If null, the setting is left unmanaged."
+  default     = null
+  type        = bool
+}
+
 variable "acl" {
   description = "ACL configuration for the bucket. If an ACL is not provided, the bucket will be created with ACLs disabled"
   default     = null
